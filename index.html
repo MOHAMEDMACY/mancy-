@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport" />
+    <title>Mohamed Mancy | Luxury Design</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quintessential&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@300;400;500;600&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        "obsidian": "#0A0F1E",
+                        "champagne": "#E8D0B3",
+                        "soft-white": "#F9F9F7",
+                        "deep-charcoal": "#1A1A1A",
+                    },
+                    borderRadius: {
+                        'luxury': '1.25rem',
+                    },
+                    fontFamily: {
+                        "serif-premium": ["'Cormorant Garamond'", "serif"],
+                        "serif": ["'Playfair Display'", "serif"],
+                        "sans": ["'Inter'", "sans-serif"]
+                    },
+                    animation: {
+                        'blob': 'blob 20s infinite alternate',
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0, 0) scale(1)' },
+                            '100%': { transform: 'translate(20px, -20px) scale(1.1)' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        /* Global Reset for No-Scroll */
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            overscroll-behavior: none;
+        }
+
+        /* --- Backgrounds --- */
+        .bg-layer {
+            @apply absolute inset-0 transition-opacity duration-1000 ease-in-out -z-10;
+        }
+        
+        /* Dark Theme Background */
+        .bg-dark-theme {
+            background: linear-gradient(-45deg, #0A0F1E, #1A0B2E, #0B2E2D);
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+        }
+        /* Light Theme Background */
+        .bg-light-theme {
+            background: linear-gradient(135deg, #FDFBF7, #E0F2F7, #E6E6FA);
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50% }
+            50% { background-position: 100% 50% }
+            100% { background-position: 0% 50% }
+        }
+
+        /* Blob Animation Container */
+        .blob-container {
+            @apply absolute inset-0 overflow-hidden pointer-events-none;
+        }
+        .blob {
+            @apply absolute rounded-full blur-[80px] opacity-40 animate-blob;
+        }
+
+        /* --- Elements --- */
+        .luxury-card {
+            @apply relative overflow-hidden flex items-center gap-5 w-full h-auto py-3 px-6 md:py-4 md:px-8 border rounded-luxury transition-all duration-300;
+            /* Default Light Mode Styles */
+            background: rgba(255, 255, 255, 0.45);
+            border-color: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Subtle shadow */
+        }
+        
+        /* Dark Mode Overrides */
+        .dark .luxury-card {
+            background: rgba(255, 255, 255, 0.03); 
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3); /* Deeper shadow */
+        }
+
+        /* Hover Effects */
+        .luxury-card:hover {
+            @apply -translate-y-1 md:-translate-y-1.5;
+            box-shadow: 0 15px 35px -5px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.6);
+            border-color: rgba(255,255,255,0.9);
+        }
+        .dark .luxury-card:hover {
+            box-shadow: 0 20px 50px -10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+            border-color: rgba(232, 208, 179, 0.5); /* Champagne tint */
+        }
+
+        /* Text Transition */
+        .text-transition {
+            @apply transition-colors duration-500 ease-in-out;
+        }
+
+        /* Profile Ring */
+        .profile-ring {
+            @apply ring-1 ring-black/5 dark:ring-white/10 transition-all duration-700;
+        }
+        .profile-container:hover .profile-ring {
+            @apply ring-4 ring-black/10 dark:ring-champagne/30;
+        }
+    </style>
+</head>
+
+<body class="relative flex flex-col items-center justify-between text-transition text-deep-charcoal dark:text-white">
+
+    <!-- Background Layers -->
+    <div class="bg-layer bg-light-theme opacity-100 dark:opacity-0"></div>
+    <div class="bg-layer bg-dark-theme opacity-0 dark:opacity-100"></div>
+
+    <!-- Animated Blobs (Light) -->
+    <div class="blob-container opacity-100 dark:opacity-0 transition-opacity duration-1000">
+        <div class="blob bg-blue-200 w-96 h-96 top-0 left-0 mix-blend-multiply"></div>
+        <div class="blob bg-purple-200 w-96 h-96 bottom-0 right-0 mix-blend-multiply animation-delay-2000"></div>
+    </div>
+    <!-- Animated Blobs (Dark) -->
+    <div class="blob-container opacity-0 dark:opacity-100 transition-opacity duration-1000">
+        <div class="blob bg-blue-900/30 w-[500px] h-[500px] top-[-10%] right-[-10%]"></div>
+        <div class="blob bg-purple-900/30 w-[500px] h-[500px] bottom-[-10%] left-[-10%]"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="w-full h-[10dvh] min-h-[60px] flex justify-between items-center px-6 md:px-12 max-w-[1440px] z-20">
+        <div class="flex items-center gap-4">
+            <span class="text-[10px] tracking-[0.3em] font-bold uppercase opacity-60">Powered by MOHAMED MANCY</span>
+            <div class="w-[1px] h-4 bg-current opacity-20 hidden md:block"></div>
+            <button onclick="sharePortfolio()"
+                class="flex items-center gap-2 opacity-60 hover:opacity-100 transition-opacity">
+                <span class="material-symbols-outlined text-[16px]">share</span>
+                <span class="text-[10px] tracking-[0.2em] font-bold uppercase">Share</span>
+            </button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <div class="flex items-center gap-4">
+            <button onclick="toggleTheme()"
+                class="group relative flex items-center justify-center p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+                <span
+                    class="material-symbols-outlined text-xl transition-transform duration-500 rotate-0 dark:rotate-180 dark:opacity-0 absolute">light_mode</span>
+                <span
+                    class="material-symbols-outlined text-xl transition-transform duration-500 -rotate-180 opacity-0 dark:rotate-0 dark:opacity-100">dark_mode</span>
+            </button>
+            <span class="text-[10px] tracking-[0.2em] font-bold uppercase opacity-40 hidden sm:block">Est. 2026</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-[500px] flex flex-col justify-center items-center px-6 relative z-10 h-[80dvh]">
+
+        <!-- Profile Section -->
+        <div class="flex flex-col items-center text-center mb-6 md:mb-10 w-full animate-fade-in">
+            <div class="profile-container relative w-32 h-32 md:w-32 md:h-32 mb-6 cursor-pointer group">
+                <div class="absolute inset-0 rounded-full profile-ring"></div>
+                <!-- Profile Image -->
+                <div class="w-full h-full rounded-full bg-cover bg-center shadow-2xl transition-transform duration-500 group-hover:scale-105"
+                    style='background-image: url("img/614557894_909682172013992_618899719423340018_n.ico");'>
+                </div>
+            </div>
+
+            <h1 class="text-4xl md:text-5xl font-semibold tracking-widest uppercase mb-4 drop-shadow-sm whitespace-nowrap"
+                style="font-family: 'Quintessential', serif;">
+                Mohamed Mancy
+            </h1>
+            <p class="font-serif italic text-sm md:text-base opacity-70 max-w-xs leading-relaxed">
+                Curating luxury digital experiences and refined architectural brand narratives.
+            </p>
+        </div>
+
+        <!-- Links Grid -->
+        <div class="flex flex-col gap-3 w-full animate-fade-in" style="animation-delay: 0.1s;">
+            <!-- Website -->
+            <a href="https://mohamedmacy.github.io/MANCY-GROUP/" class="luxury-card group">
+                <div
+                    class="w-10 h-10 flex-shrink-0 flex items-center justify-center transition-transform hover:scale-110">
+                    <img src="img/web-link.ico" alt="Website" class="w-full h-full object-contain drop-shadow-md">
+                </div>
+                <span
+                    class="flex-1 text-[10px] md:text-xs font-bold tracking-[0.25em] uppercase opacity-90 group-hover:opacity-100">Official
+                    Website</span>
+                <span
+                    class="material-symbols-outlined text-sm opacity-30 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/qr/VU6CNQBFC5SRD1" class="luxury-card group">
+                <div
+                    class="w-10 h-10 flex-shrink-0 flex items-center justify-center transition-transform hover:scale-110">
+                    <img src="img/whatsapp (1).ico" alt="WhatsApp" class="w-full h-full object-contain drop-shadow-md">
+                </div>
+                <span
+                    class="flex-1 text-[10px] md:text-xs font-bold tracking-[0.25em] uppercase opacity-90 group-hover:opacity-100">WhatsApp</span>
+                <span
+                    class="material-symbols-outlined text-sm opacity-30 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
+
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/share/1DarZ1DyAv/" class="luxury-card group">
+                <div
+                    class="w-10 h-10 flex-shrink-0 flex items-center justify-center transition-transform hover:scale-110">
+                    <img src="img/facebook.ico" alt="Facebook" class="w-full h-full object-contain drop-shadow-md">
+                </div>
+                <span
+                    class="flex-1 text-[10px] md:text-xs font-bold tracking-[0.25em] uppercase opacity-90 group-hover:opacity-100">Facebook</span>
+                <span
+                    class="material-symbols-outlined text-sm opacity-30 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/mohamed_mancy1?igsh=azE1cG1zZ2JhajVz" class="luxury-card group">
+                <div
+                    class="w-10 h-10 flex-shrink-0 flex items-center justify-center transition-transform hover:scale-110">
+                    <img src="img/instagram (1).ico" alt="Instagram"
+                        class="w-full h-full object-contain drop-shadow-md">
+                </div>
+                <span
+                    class="flex-1 text-[10px] md:text-xs font-bold tracking-[0.25em] uppercase opacity-90 group-hover:opacity-100">Instagram</span>
+                <span
+                    class="material-symbols-outlined text-sm opacity-30 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
+
+            <!-- Snapchat -->
+            <a href="#" class="luxury-card group">
+                <div
+                    class="w-10 h-10 flex-shrink-0 flex items-center justify-center transition-transform hover:scale-110">
+                    <img src="img/social.ico" alt="Snapchat" class="w-full h-full object-contain drop-shadow-md">
+                </div>
+                <span
+                    class="flex-1 text-[10px] md:text-xs font-bold tracking-[0.25em] uppercase opacity-90 group-hover:opacity-100">Snapchat</span>
+                <span
+                    class="material-symbols-outlined text-sm opacity-30 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <footer class="h-[10dvh] min-h-[50px] flex flex-col justify-center items-center gap-3 opacity-40 z-20">
+            <div class="flex gap-8">
+                <a href="#"
+                    class="text-[9px] font-bold uppercase tracking-widest hover:text-black dark:hover:text-white transition-colors">Privacy</a>
+                <a href="#"
+                    class="text-[9px] font-bold uppercase tracking-widest hover:text-black dark:hover:text-white transition-colors">Terms</a>
+            </div>
+            <p class="text-[8px] uppercase tracking-[0.4em]">© 2024 Mohamed Mancy</p>
+        </footer>
+
+    </main>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                // Optional: Save preference
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        async function sharePortfolio() {
+            const shareData = {
+                title: 'Mohamed Mancy | Luxury Design',
+                text: 'Curating luxury digital experiences and refined architectural brand narratives.',
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                } catch (err) {
+                    console.log('Share canceled');
+                }
+            } else {
+                try {
+                    await navigator.clipboard.writeText(window.location.href);
+                    // Simple toast or alert customization could be added here
+                    alert('Link copied to clipboard!');
+                } catch (err) {
+                    console.error('Failed to copy: ', err);
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
